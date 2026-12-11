@@ -3182,6 +3182,16 @@
 .x-certview button{position:absolute;top:14px;right:18px;font-size:2rem;line-height:1;color:#fff;background:none;border:0;cursor:pointer}
 .x-certview.is-hover button{display:none}
 </style>
+<style id="x-audit-fixes">
+/* Menu: soft fade at the edges so a partly scrolled item reads as "more this way", not cut off */
+.seg{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);scroll-padding-inline:24px;padding-inline:10px}
+/* Chat bubble steps aside while the hero and booking form are on screen */
+.x-chat-fab.x-hide-top{opacity:0;pointer-events:none}
+@media (max-width:900px){.x-chat-fab__label{display:none}}
+/* Bigger tap areas for small text links */
+main p a,main li a{padding-block:12px}
+.foot a{min-height:44px;display:inline-flex;align-items:center;margin-block:0;padding-block:0}
+</style>
 <div class="x-certview" id="x-certview" role="dialog" aria-modal="true" aria-label="Certificate"><button type="button" aria-label="Close">&times;</button><img alt="" /></div>
 <script id="x-certs-js">
 (function(){var v=document.getElementById('x-certview'),im=v.querySelector('img'),hov=matchMedia('(hover:hover)').matches,t;
@@ -3193,5 +3203,7 @@ document.querySelectorAll('.x-cert[data-full]').forEach(function(b){
 v.addEventListener('click',function(e){if(e.target!==im)hide();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});})();
 </script>
+<script id="x-audit-js">(function(){var f=document.querySelector('.x-chat-fab');if(!f||!('IntersectionObserver' in window))return;var seen=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});f.classList.toggle('x-hide-top',seen.size>0)},{threshold:0.15});['.hero','#book-travel'].forEach(function(q){var el=document.querySelector(q);if(el)io.observe(el)});
+var seg=document.querySelector('.seg');if(seg){addEventListener('scroll',function(){if(scrollY<80&&seg.scrollLeft>0)seg.scrollTo({left:0,behavior:'smooth'})},{passive:true})}})();</script>
 </body>
 </html>
