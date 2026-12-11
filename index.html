@@ -2308,7 +2308,7 @@
         if (location.hash === "#privacy") openPolicy();
         window.addEventListener("hashchange", function () { if (location.hash === "#privacy") openPolicy(); });
       })();
-      /* Sign-up pop-up: once per visit, after 25 s or 50% scroll, never once the chat has been opened */
+      /* Sign-up pop-up: once per visit, after 25 s, never once the chat has been opened */
       (function () {
         var pop = document.getElementById("x-pop");
         if (!pop) return;
@@ -2370,7 +2370,6 @@
           if (max > 0 && window.scrollY / max >= 0.5) open();
         }
         timer = setTimeout(open, 25000);
-        window.addEventListener("scroll", onScroll, { passive: true });
       })();
     </script>
     <script>
